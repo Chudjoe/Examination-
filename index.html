@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D House Model</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aframe-physics-system@4.2.3/dist/aframe-physics-system.min.js"></script>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: linear-gradient(180deg, #dff1ff 0%, #f8fbff 55%, #c6d8b5 100%);
+      font-family: Arial, sans-serif;
+    }
+
+    #day-night-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: rgba(18, 25, 34, 0.75);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      font-size: 14px;
+      z-index: 10;
+      transition: background 0.3s;
+    }
+    #day-night-toggle:hover {
+      background: rgba(18, 25, 34, 0.95);
+    }
+
+  </style>
+</head>
+<body>
+  <button id="day-night-toggle">Toggle Night</button>
+
+  <a-scene
+    background="color: #dff1ff"
+    physics="gravity: -2.5; iterations: 16; friction: 0.02; restitution: 0.45">
+    <a-assets timeout="30000">
+      <img id="sky-texture" src="./textures/clear-sunny-sky.jpg" alt="Sunny sky texture">
+      <img id="grass-texture" src="./textures/grass.jpg" alt="Grass texture">
+      <img id="pavement-texture" src="./textures/pavment.jpg" alt="Pavement texture">
+      <img id="wall-texture" src="./textures/wallll.jpg" alt="Wall texture">
+    </a-assets>
+
+    <a-sky id="sky" src="#sky-texture" rotation="0 -90 0"></a-sky>
+    <a-light id="ambient-light" type="ambient" color="#ffffff" intensity="0.95"></a-light>
+    <a-light id="sun-light" type="directional" position="4 8 3" color="#fff7e8" intensity="1.2"></a-light>
+    <a-light id="fill-light" type="directional" position="-5 3 -4" color="#d8ebff" intensity="0.5"></a-light>
+
+    <a-plane id="ground" position="" rotation="-90 0 0" width="309.37940774131715" height="309.37940774131715" src="#grass-texture" repeat="24 24" material="" geometry="width: 309.379; height: 309.379">
+    </a-plane>
+
+    <a-plane id="pavement" position="0.04748 0.20105 0.11201" rotation="-90.00021045914971 54.201807419375875 0" width="59.407877992648196" height="59.56323462355286" src="#pavement-texture" repeat="19.8026259975494 19.854411541184287" material="repeat: 19.803 19.854" geometry="width: 59.408; height: 59.563">
+    </a-plane>
+
+    <a-entity id="camera-rig" position="0 2 12">
+      <a-camera wasd-controls="fly: true"></a-camera>
+    </a-entity>
+
+    <a-plane id="pool-water-top" pool-surface="amplitude: 0.03; speed: 1.4; density: 5" position="-0.34711 0.46355 -25.63658" rotation="-90 -35 0" width="14.5" height="12.724117682618509" segments-width="28" segments-height="28" material="color: #45c6ff; metalness: 0.05; roughness: 0.18; opacity: 0.9; transparent: true; side: double; emissive: #138cc7; emissiveIntensity: 0.2" geometry="height: 12.724" scale="0.99993 0.43951 23.68112" visible="">
+    </a-plane>
+
+    <!-- Perimeter Walls Container (Matches pavement position and rotation) -->
+    <a-entity id="perimeter-walls" position="0.047 0.201 0.112" rotation="0 54.202 0">
+      <!-- Back Wall -->
+      <a-box position="0 1.5 -29.53" width="59.41" height="3" depth="0.5" src="#wall-texture" repeat="15 1"></a-box>
+      <!-- Left Wall -->
+      <a-box position="-29.455 1.5 0" width="0.5" height="3" depth="59.56" src="#wall-texture" repeat="15 1" material="" geometry=""></a-box>
+      <!-- Right Wall -->
+      <a-box position="29.455 1.5 0" width="0.5" height="3" depth="59.56" src="#wall-texture" repeat="15 1"></a-box>
+      <!-- Front Wall (Split for Door Opening) -->
+      <a-box position="-15.85 1.5 29.53" width="27.7" height="3" depth="0.5" src="#wall-texture" repeat="7 1"></a-box>
+      <a-box position="15.85 1.5 29.53" width="27.7" height="3" depth="0.5" src="#wall-texture" repeat="7 1"></a-box>
+
+      <!-- The Mansion Gate -->
+      <a-entity id="gate" gltf-model="./3d%20models/the_mansion_gate.glb" position="0 0 29.53"></a-entity>
+
+      <!-- Street Lamps -->
+      <a-entity id="street-lamps">
+        <a-entity gltf-model="./3d%20models/street_lamp.glb" position="-27 0 -27" scale="0.6 0.6 0.6"><a-light type="point" class="street-lamp-light" intensity="0" position="0 3.5 0" color="#ffddaa" distance="20"></a-light></a-entity>
+        <a-entity gltf-model="./3d%20models/street_lamp.glb" position="0 0 -27" scale="0.6 0.6 0.6"><a-light type="point" class="street-lamp-light" intensity="0" position="0 3.5 0" color="#ffddaa" distance="20"></a-light></a-entity>
+        <a-entity gltf-model="./3d%20models/street_lamp.glb" position="27 0 -27" scale="0.6 0.6 0.6"><a-light type="point" class="street-lamp-light" intensity="0" position="0 3.5 0" color="#ffddaa" distance="20"></a-light></a-entity>
+        <a-entity gltf-model="./3d%20models/street_lamp.glb" position="-27 0 -13" scale="0.6 0.6 0.6"><a-light type="point" class="street-lamp-light" intensity="0" position="0 3.5 0" color="#ffddaa" distance="20"></a-light></a-entity>
+        <a-entity gltf-model="./3d%20models/street_lamp.glb" position="27 0 -13" scale="0.6 0.6 0.6"><a-light type="point" class="street-lamp-light" intensity="0" position="0 3.5 0" color="#ffddaa" distance="20"></a-light></a-entity>
+        <a-entity gltf-model="./3d%20models/street_lamp.glb" position="-27 0 13" scale="0.6 0.6 0.6"><a-light type="point" class="street-lamp-light" intensity="0" position="0 3.5 0" color="#ffddaa" distance="20"></a-light></a-entity>
+        <a-entity gltf-model="./3d%20models/street_lamp.glb" position="27 0 13" scale="0.6 0.6 0.6"><a-light type="point" class="street-lamp-light" intensity="0" position="0 3.5 0" color="#ffddaa" distance="20"></a-light></a-entity>
+        <a-entity gltf-model="./3d%20models/street_lamp.glb" position="-27 0 27" scale="0.6 0.6 0.6"><a-light type="point" class="street-lamp-light" intensity="0" position="0 3.5 0" color="#ffddaa" distance="20"></a-light></a-entity>
+        <a-entity gltf-model="./3d%20models/street_lamp.glb" position="-10 0 27" scale="0.6 0.6 0.6"><a-light type="point" class="street-lamp-light" intensity="0" position="0 3.5 0" color="#ffddaa" distance="20"></a-light></a-entity>
+        <a-entity gltf-model="./3d%20models/street_lamp.glb" position="10 0 27" scale="0.6 0.6 0.6"><a-light type="point" class="street-lamp-light" intensity="0" position="0 3.5 0" color="#ffddaa" distance="20"></a-light></a-entity>
+        <a-entity gltf-model="./3d%20models/street_lamp.glb" position="27 0 27" scale="0.6 0.6 0.6"><a-light type="point" class="street-lamp-light" intensity="0" position="0 3.5 0" color="#ffddaa" distance="20"></a-light></a-entity>
+      </a-entity>
+    </a-entity>
+
+    <a-entity id="model" gltf-model="./3d%20models/la_mansion.glb" position="3.725 0.497 7.112" rotation="0 -35 0" scale="">
+    </a-entity>
+    <a-light id="house-interior-light" type="point" position="3.725 3 7.112" color="#ffddaa" intensity="0" distance="30"></a-light>
+
+    <!-- Scattered Trees Outside the Perimeter -->
+    <a-entity id="trees">
+      <!-- Left side trees -->
+      <a-entity gltf-model="./3d%20models/tree.glb" position="-35 0 20" scale="1.2 1.2 1.2" rotation="0 45 0"></a-entity>
+      <a-entity gltf-model="./3d%20models/tree.glb" position="-38 0 -10" scale="0.9 0.9 0.9" rotation="0 112 0"></a-entity>
+      <!-- Right side trees -->
+      <a-entity gltf-model="./3d%20models/tree.glb" position="35 0 15" scale="1.1 1.1 1.1" rotation="0 -30 0"></a-entity>
+      <a-entity gltf-model="./3d%20models/tree.glb" position="39 0 -5" scale="1.3 1.3 1.3" rotation="0 85 0"></a-entity>
+      <!-- Front side trees (near the street) -->
+      <a-entity gltf-model="./3d%20models/tree.glb" position="-18 0 40" scale="1.0 1.0 1.0" rotation="0 15 0"></a-entity>
+      <a-entity gltf-model="./3d%20models/tree.glb" position="18 0 42" scale="0.95 0.95 0.95" rotation="0 -65 0"></a-entity>
+    </a-entity>
+  </a-scene>
+
+  <script>
+    AFRAME.registerComponent('pool-surface', {
+      schema: {
+        amplitude: { type: 'number', default: 1.0 },
+        speed: { type: 'number', default: 1.0 },
+        density: { type: 'number', default: 2.0 }
+      },
+      init: function () {
+        this.geometry = null;
+        this.positions = null;
+        this.base = null;
+        this.el.addEventListener("loaded", () => {
+          const mesh = this.el.getObject3D("mesh");
+          if (!mesh || !mesh.geometry || !mesh.geometry.attributes.position) {
+            return;
+          }
+
+          this.geometry = mesh.geometry;
+          this.positions = this.geometry.attributes.position;
+          this.base = this.positions.array.slice();
+        });
+      },
+
+      tick(time) {
+        if (!this.positions || !this.base) {
+          return;
+        }
+
+        const t = time / 1000;
+        const { amplitude, speed, density } = this.data;
+        const array = this.positions.array;
+
+        for (let i = 0; i < array.length; i += 3) {
+          const x = this.base[i];
+          const y = this.base[i + 1];
+          const waveA = Math.sin((x * density) + (t * speed));
+          const waveB = Math.cos((y * density * 0.8) + (t * speed * 1.2));
+          array[i + 2] = this.base[i + 2] + ((waveA + waveB) * 0.5 * amplitude);
+        }
+
+        this.positions.needsUpdate = true;
+        this.geometry.computeVertexNormals();
+      }
+    });
+
+    const model = document.querySelector("#model");
+    const cameraRig = document.querySelector("#camera-rig");
+    const ground = document.querySelector("#ground");
+
+    model.addEventListener("model-loaded", () => {
+      const mesh = model.getObject3D("mesh");
+
+      if (mesh) {
+        const box = new THREE.Box3().setFromObject(mesh);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        const maxDimension = Math.max(size.x, size.y, size.z);
+        const safeDimension = maxDimension || 1;
+        const targetHeight = 6;
+        const uniformScale = targetHeight / (size.y || safeDimension);
+
+        model.object3D.scale.setScalar(uniformScale);
+        model.object3D.updateMatrixWorld(true);
+
+        const scaledBox = new THREE.Box3().setFromObject(mesh);
+        const scaledSize = scaledBox.getSize(new THREE.Vector3());
+        const scaledCenter = scaledBox.getCenter(new THREE.Vector3());
+
+        model.object3D.position.set(
+          -scaledCenter.x,
+          -scaledBox.min.y + 0.82,
+          -scaledCenter.z
+        );
+
+        const fittedMaxDimension = Math.max(scaledSize.x, scaledSize.y, scaledSize.z) || 1;
+        const cameraDistance = fittedMaxDimension * 1.6;
+        const cameraHeight = Math.max(scaledSize.y * 0.45, 2.2);
+        const groundSize = Math.max(fittedMaxDimension * 6, 80);
+        cameraRig.setAttribute("position", `0 ${cameraHeight} ${cameraDistance}`);
+        ground.setAttribute("width", groundSize);
+        ground.setAttribute("height", groundSize);
+      }
+    });
+
+    model.addEventListener("model-error", () => {
+      console.error("Model failed to load. Check 3d models/la_mansion.glb and use a local server.");
+    });
+
+    const toggleBtn = document.getElementById('day-night-toggle');
+    const sky = document.getElementById('sky');
+    const ambientLight = document.getElementById('ambient-light');
+    const sunLight = document.getElementById('sun-light');
+    const fillLight = document.getElementById('fill-light');
+    const houseLight = document.getElementById('house-interior-light');
+    const lampLights = document.querySelectorAll('.street-lamp-light');
+    let isDay = true;
+
+    toggleBtn.addEventListener('click', () => {
+      isDay = !isDay;
+      if (isDay) {
+        sky.setAttribute('color', '#ffffff');
+        ambientLight.setAttribute('intensity', '0.95');
+        ambientLight.setAttribute('color', '#ffffff');
+        sunLight.setAttribute('intensity', '1.2');
+        sunLight.setAttribute('color', '#fff7e8');
+        fillLight.setAttribute('intensity', '0.5');
+        toggleBtn.innerText = 'Toggle Night';
+        lampLights.forEach(light => light.setAttribute('intensity', '0'));
+        houseLight.setAttribute('intensity', '0');
+      } else {
+        sky.setAttribute('color', '#111122'); // Darken the sky texture
+        ambientLight.setAttribute('intensity', '0.2');
+        ambientLight.setAttribute('color', '#556688'); // Dark blue ambient tint
+        sunLight.setAttribute('intensity', '0.1');
+        sunLight.setAttribute('color', '#88aaff'); // Moonlight tint
+        fillLight.setAttribute('intensity', '0.1');
+        toggleBtn.innerText = 'Toggle Day';
+        lampLights.forEach(light => light.setAttribute('intensity', '0.8'));
+        houseLight.setAttribute('intensity', '1.5');
+      }
+    });
+  </script>
+</body>
+</html>
